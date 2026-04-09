@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link a href="style.css"></a>
+    <style>
+        .container{
+     align-content: center;
+    align-items: center;
+    justify-content: space-evenly;
+    padding-top: 40px;
+    padding-left:470px;
+    padding-right: 200px;
+
+    
+    
+        }
+button{
+     align-content: center;
+    justify-content:space-evenly;
+    padding-left: 10px;
+    margin-left: 10px;
+    margin-top: 30px;
+    height: 50px;
+    width: 60px;
+    color: wheat;
+    size: 40px;
+    background-color: rgb(9, 9, 61);
+    font-size: 25px;
+    box-shadow: 2px 7px 8px rgb(9, 9, 61);
+
+
+}
+button:hover{
+    background-color: cornflowerblue;
+}
+input{
+    height: 50px;
+    width: 90px;
+    margin-left: 480px;
+    padding-left: 200px;
+    margin-top: 200px;
+    font-size: 30px;
+    background-color: blueviolet;
+     color:white;
+     border:2px solid bisque;
+     
+
+    
+}
+.read{
+    background-color: rgb(97, 30, 160);
+    width: 300px;
+    height: 450px;
+}
+.tom{
+    background-color: black;
+    height: 800px;
+}
+.button2{
+    background-color: blue;
+}
+
+
+
+    </style>
+</head>
+<body>
+    <div class="tom">
+        <input type="text" placeholder="0" name="text" id="inputbox" disabled>
+    
+    <div class="container">
+        <div class="read">
+        
+        <b><button>AC</button>
+        <button>DEL</button>
+        <button>%</button>
+        <button>/</button></b>
+
+    
+<div>
+        <button>7</button>
+        <button>4</button>
+        <button>1</button>
+        <button>00</button>
+ 
+
+</div>
+<div>
+        <button>8</button>
+        <button>5</button>
+        <button>2</button>
+        <button>0</button>
+
+</div>
+<div>
+       <button>9</button>
+       <button>6</button>
+       <button>3</button>
+       <button>.</button>
+</div>
+<div>
+        <button>-</button>
+        <button>*</button>
+        <button>+</button>
+        <button class="button2">=</button>
+        </div>
+</div>
+</div>
+</div>
+
+        <script src="script.js">
+        let input = document.getElementsByClassId('inputbox');  // Input field where the result or expression will be shown
+let buttons = document.querySelectorAll('button'); // All the button elements
+let expression = ""; // String to store the current expression
+
+buttons.forEach(button => {
+    button.addEventListener('click', (e) => {
+        let buttonText = e.target.innerHTML;
+
+        // Check for equals sign (=), to evaluate the expression
+        if (buttonText == '=') {
+            try {
+                expression = eval(expression); // Evaluate the expression safely
+                input.value = expression;
+            } catch (error) {
+                input.value = "Error"; // Display an error message if the evaluation fails
+            }
+        }
+        // Check for 'AC' to clear the input and expression
+        else if (buttonText == 'AC') {
+            expression = "";
+            input.value = expression;
+        }
+        // Check for 'DEL' to delete the last character from the expression
+        else if (buttonText == 'DEL') {
+            expression = expression.slice(0, -1); // Remove the last character
+            input.value = expression;
+        }
+        // For all other button presses, append the value to the expression
+        else {
+            expression += buttonText;
+            input.value = expression;
+        }
+    });
+});
+</script>
+    
+</body>
+</html>

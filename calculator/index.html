@@ -1,0 +1,187 @@
+<html>
+    <head>
+        <title>calculator</title>
+        <style>
+            body{
+                background-color:whitesmoke;
+                display:flex;
+                justify-content:center;
+                align-items:center;
+            }
+            .container{
+                height: 100px;
+                width: 100%;
+                border:6px solid black;
+                background: transparent;
+               background-color:rgb(51, 76, 97);
+               height:800px;
+                width:800px;
+                display:flex;
+                flex:column;
+                align-items:center;
+                padding-right:400px;
+                margin-right: 800px;
+                display: flex;
+                justify-content: space-evenly;
+                              
+            }
+            
+            button{
+                display:flex;
+                flex:row;
+                border-radius:50%;
+                min-height: 60px;
+                width:60px;
+                justify-content: center;
+                margin-right: 10px;
+                margin-top:27px;
+                padding-top: 10px;
+                font-size:30px;
+                text-align:center;
+                box-shadow:  1px 5px 4px 5px; 
+                background: transparent;
+                text-decoration: bold;
+                
+            
+                
+                
+            }
+          input
+           {
+                background-color:transparent;
+                color: aliceblue;
+                
+                height: 70px;
+                width: 100%;
+                font-size: 30px;
+              
+                border: none;
+              margin-bottom: 500px;
+                padding-bottom:100%px;
+                margin-left: 300px;
+                box-sizing: border-box;
+                display: flex;
+                justify-content:space-evenly;
+                border: 2px solid black;
+                box-shadow:  1px 5px 5px ;
+                
+                
+
+            }
+            .button2{
+                display:flex;
+                flex:row;
+                border-radius:25%;
+                min-height: 60px;
+                width:60px;
+                justify-content: center;
+                margin-right: 10px;
+                margin-top:27px;
+                padding-top: 10px;
+                font-size:30px;
+                text-align:center;
+                 background-color: rgb(243, 172, 40);
+                
+                
+                
+            }
+    
+            
+
+            
+             
+        </style>
+    
+    </head>
+    <body>
+        <div class="container">
+            <div class="input">
+            <input type="text" placeholder="0" name="text" id="inputbox" disabled>
+                   
+           </div> 
+            
+            <div>
+            <b><button>AC</button>
+            <button>DEL</button>
+            <button>%</button>
+            <button>/</button></b>
+
+        </div>
+    <div>
+            <button>7</button>
+            <button>4</button>
+            <button>1</button>
+            <button>00</button>
+     
+
+    </div>
+    <div>
+            <button>8</button>
+            <button>5</button>
+            <button>2</button>
+            <button>0</button>
+
+    </div>
+    <div>
+           <button>9</button>
+           <button>6</button>
+           <button>3</button>
+           <button>.</button>
+    </div>
+    <div>
+            <button>-</button>
+            <button>*</button>
+            <button>+</button>
+            <button class="button2">=</button>
+    </div>
+    </div>
+    <script src="script.js">
+        let input = document.getElementsByClassId('inputbox');  // Input field where the result or expression will be shown
+let buttons = document.querySelectorAll('button'); // All the button elements
+let expression = ""; // String to store the current expression
+
+buttons.forEach(button => {
+    button.addEventListener('click', (e) => {
+        let buttonText = e.target.innerHTML;
+
+        // Check for equals sign (=), to evaluate the expression
+        if (buttonText == '=') {
+            try {
+                expression = eval(expression); // Evaluate the expression safely
+                input.value = expression;
+            } catch (error) {
+                input.value = "Error"; // Display an error message if the evaluation fails
+            }
+        }
+        // Check for 'AC' to clear the input and expression
+        else if (buttonText == 'AC') {
+            expression = "";
+            input.value = expression;
+        }
+        // Check for 'DEL' to delete the last character from the expression
+        else if (buttonText == 'DEL') {
+            expression = expression.slice(0, -1); // Remove the last character
+            input.value = expression;
+        }
+        // For all other button presses, append the value to the expression
+        else {
+            expression += buttonText;
+            input.value = expression;
+        }
+    });
+});
+</script>
+</body>  
+</html>
+
+        
+
+    
+
+
+
+
+
+
+
+    
